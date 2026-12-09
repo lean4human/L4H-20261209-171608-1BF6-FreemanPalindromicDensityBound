@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171608-1BF6-FreemanPalindromicDensityBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m$ be a positive integer and let $A=(a_i)_{i\\ge 0}$ be a sequence of positive integers. Suppose $A$ is $m$-palindromic and has no periodic tail. If $L_0<L_1<\\cdots$ enumerates the lengths of all $m$-palindromic prefixes of $A$, its $m$-palindromic density is\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}.\n$$\nFreeman's conjectured upper bound is\n$$\nd_m([A])\\le \\frac{1}{\\varphi},\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}.\n$$",
+          "title": "Freeman’s Conjecture 7.1 on the upper bound for m-palindromic density",
+          "value": "The conjecture asks whether the sharp bound $1/\\varphi$ for ordinary palindromic prefixes also bounds the upper limit of the successive prefix-length ratios for arbitrary positive $m$."
+        },
+        "zh": {
+          "statement": "设 $m$ 为正整数，$A=(a_i)_{i\\ge 0}$ 为各项均为正整数的序列。假设 $A$ 是 $m$-回文序列且非最终周期。按严格升序列出 $A$ 的所有 $m$-回文前缀的长度 $L_0<L_1<\\cdots$，其 $m$-回文密度定义为\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}.\n$$\nFreeman 猜想这一密度满足上界\n$$\nd_m([A])\\le \\frac{1}{\\varphi},\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}.\n$$",
+          "title": "Freeman 猜想 7.1 的 m-回文密度上界",
+          "value": "该猜想询问，普通回文前缀的最优密度上界 $1/\\varphi$ 是否也适用于任意正整数 $m$ 时相邻 $m$-回文前缀长度比的上极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David M. Freeman"
+        ],
+        "locator": "§7, Conjecture 7.1, first sentence, p. 10.",
+        "path": "README.md",
+        "prior_credit": "Freeman credits Stéphane Fischler [Fis06] in §7 for the ordinary palindromic density bound at m = 1. The fixed TrureTuring declaration refutes the universal bound at m = 2.",
+        "revision": "6e63849b58ddb24985f81c938b27f40934305236",
+        "sha256": "b15ac1cc17c4fdd68f94725601e652fbcf0bce9aa2b91ecd056baaf7a97acf5b"
+      },
+      "state": "preparing",
+      "target_digest": "0832119c4972d44e22dc43a8c8a531bcfe09ba3cdb3b72aed67cf9d2f92b1704"
+    }
+  }
 }
