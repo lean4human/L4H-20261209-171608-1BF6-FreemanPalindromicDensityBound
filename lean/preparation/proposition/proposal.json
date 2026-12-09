@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ be a positive integer and let $A=(a_i)_{i\\ge 0}$ be a sequence of positive integers.",
+      "id": "positive_domain",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m → ∀ A : ℕ → ℕ, (∀ n : ℕ, 0 < A n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty list $U$ of positive integers, $[U]$ is its finite regular continued fraction and $U^{\\mathrm{rev}}$ is the reversed list. The list is $m$-palindromic if $[U]=m[U^{\\mathrm{rev}}]$.",
+      "id": "finite_reversal",
+      "lean_fragment": "def FreemanPalindromicDensity.finiteCF : List ℕ → ℚ\n  | [] => 0\n  | a :: tail =>\n      (⟨(a : ℚ), Stream'.Seq.ofList (tail.map fun b => ⟨1, (b : ℚ)⟩)⟩ :\n        GenContFract ℚ).convs' tail.length\n\n/-- A nonempty positive digit list with the source's scaled reversal identity. -/\ndef FreemanPalindromicDensity.IsFiniteMPalindrome (m : ℕ) (U : List ℕ) : Prop :=\n  U ≠ [] ∧ (∀ a ∈ U, 0 < a) ∧\n    FreemanPalindromicDensity.finiteCF U = (m : ℚ) * FreemanPalindromicDensity.finiteCF U.reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prefix length counts all digits, including $a_0$.",
+      "id": "prefix_length",
+      "lean_fragment": "def FreemanPalindromicDensity.PrefixLength (m : ℕ) (A : ℕ → ℕ) (n : ℕ) : Prop :=\n  0 < n ∧ FreemanPalindromicDensity.IsFiniteMPalindrome m (List.ofFn fun i : Fin n => A i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence $A$ is $m$-palindromic if this holds for infinitely many prefixes.",
+      "id": "infinitely_many_prefixes",
+      "lean_fragment": "def FreemanPalindromicDensity.IsMPalindromic (m : ℕ) (A : ℕ → ℕ) : Prop :=\n  Set.Infinite {n : ℕ | FreemanPalindromicDensity.PrefixLength m A n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A periodic tail means that for some $s\\ge 0$ and $p>0$ one has $a_{s+t+p}=a_{s+t}$ for every $t\\ge 0$.",
+      "id": "periodic_tail",
+      "lean_fragment": "def FreemanPalindromicDensity.EventuallyPeriodic (A : ℕ → ℕ) : Prop :=\n  ∃ s p : ℕ, 0 < p ∧ ∀ t : ℕ, A (s + t + p) = A (s + t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $L_0<L_1<\\cdots$ enumerates the lengths of all $m$-palindromic prefixes of $A$, its $m$-palindromic density is\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}.\n$$",
+      "id": "density",
+      "lean_fragment": "noncomputable def FreemanPalindromicDensity.density (m : ℕ) (A : ℕ → ℕ) : ℝ :=\n  let L := Nat.nth (FreemanPalindromicDensity.PrefixLength m A)\n  Filter.limsup (fun k : ℕ => (L k : ℝ) / (L (k + 1) : ℝ)) Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Freeman's conjectured upper bound is\n$$\nd_m([A])\\le \\frac{1}{\\varphi},\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}.\n$$",
+      "id": "upper_bound",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m → ∀ A : ℕ → ℕ, (∀ n : ℕ, 0 < A n) →\n    FreemanPalindromicDensity.IsMPalindromic m A →\n    ¬ FreemanPalindromicDensity.EventuallyPeriodic A →\n    FreemanPalindromicDensity.density m A ≤ 1 / Real.goldenRatio",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e63849b58ddb24985f81c938b27f40934305236",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target formalizes the first sentence of Conjecture 7.1. The reference solution exports wishpool_disproof by applying the fixed result to the negation of precisely that target.",
+      "credit": "David M. Freeman posed the first sentence of Conjecture 7.1 in Generalized Palindromic Continued Fractions, arXiv:1604.06755v2, p. 10. In §7 he credits Stéphane Fischler for the ordinary palindrome case. The pinned TrureTuring result supplies the formal refutation of the general bound.",
+      "motivation": "Freeman asks whether the reciprocal of the golden ratio bounds the upper limit of consecutive qualifying prefix-length ratios for all positive m, motivated by the ordinary palindrome case discussed in §7.",
+      "statement": "Let $m$ be a positive integer and let $A=(a_i)_{i\\ge 0}$ be a sequence of positive integers. Suppose $A$ is $m$-palindromic and has no periodic tail. If $L_0<L_1<\\cdots$ enumerates the lengths of all $m$-palindromic prefixes of $A$, its $m$-palindromic density is\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}.\n$$\nFreeman's conjectured upper bound is\n$$\nd_m([A])\\le \\frac{1}{\\varphi},\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}.\n$$",
+      "title": "Freeman’s Conjecture 7.1 on the upper bound for m-palindromic density"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标形式化猜想 7.1 第一句。引用解答调用固定上游声明，给出该目标的否定 wishpool_disproof。",
+      "credit": "David M. Freeman 在《Generalized Palindromic Continued Fractions》arXiv:1604.06755v2 第 10 页提出猜想 7.1，并在第 7 节将普通回文情形归功于 Stéphane Fischler。固定的 TrureTuring 声明给出普遍上界的形式化否证。",
+      "motivation": "Freeman 在第 7 节以普通回文情形为动机，提出黄金比例的倒数是否对每个正整数 m 都能约束相邻 m-回文前缀长度比的上极限。",
+      "statement": "设 $m$ 为正整数，$A=(a_i)_{i\\ge 0}$ 为各项均为正整数的序列。假设 $A$ 是 $m$-回文序列且非最终周期。按严格升序列出 $A$ 的所有 $m$-回文前缀的长度 $L_0<L_1<\\cdots$，其 $m$-回文密度定义为\n$$\nd_m([A])=\\limsup_{k\\to\\infty}\\frac{L_k}{L_{k+1}}.\n$$\nFreeman 猜想这一密度满足上界\n$$\nd_m([A])\\le \\frac{1}{\\varphi},\\qquad \\varphi=\\frac{1+\\sqrt{5}}{2}.\n$$",
+      "title": "Freeman 猜想 7.1 的 m-回文密度上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171608-1BF6-FreemanPalindromicDensityBound",
+  "review_scope": {
+    "boundary_cases": "Length zero is excluded, the first digit counts, and the infinite set gives positive denominators throughout. The tail may start at index zero and its period must be positive. Equality at the upper bound is allowed.",
+    "correspondence": {
+      "conclusion": "The density is required to be at most the reciprocal of the golden ratio, preserving the weak inequality and the positive proposition posed in the paper.",
+      "correspondence": "Every hypothesis, definition needed for the density, and the concluding inequality are anchored in the frozen manuscript and frozen Lean bytes. The decoded bilingual statements express the same clauses.",
+      "definitions": "The finite evaluator uses a regular continued fraction and tests the scaled reversal. Positive prefix lengths index initial digit lists, Nat.nth enumerates qualifying lengths, and the natural atTop filter gives their ratio limsup.",
+      "hypotheses": "The target quantifies over positive m and all positive-digit sequences with infinitely many m-palindromic prefixes and no eventual period. The positivity of the initial digit is included.",
+      "reviewer": "site-review-X4qoQJbo0TSjXneGPKMl54N8PB5XpHSnyMiRbPGKN9w",
+      "scope": "The Fibonacci equality is the independently answerable second sentence of Conjecture 7.1. The original paper gives its lower bound on p. 9. The present target and solution concern the first sentence.",
+      "source_statement": "The reviewed statement is David M. Freeman’s Conjecture 7.1, first sentence, §7 p. 10 of arXiv:1604.06755v2, with the definitions in §2 pp. 2–3 and §6 p. 8."
+    },
+    "dependencies": "The frozen target uses Mathlib continued fractions, increasing enumeration via Nat.nth, real limsup and Real.goldenRatio. The TrureTuring import appears in the separate reference solution.",
+    "domains": "The parameter and every digit are positive naturals, whereas indices, prefix lengths, starts and periods are natural numbers with the stated positivity conditions. Finite values are rational and density is real.",
+    "nonvacuity": "The pinned upstream result uses m = 2 and a sequence with all digits positive, infinitely many qualifying lengths, and no periodic tail. The cited witness has density one.",
+    "preparer": "site-publication-6e63849b58ddb24985f81c938b27f40934305236",
+    "reviewer": "site-review-X4qoQJbo0TSjXneGPKMl54N8PB5XpHSnyMiRbPGKN9w",
+    "source_sha256": "b15ac1cc17c4fdd68f94725601e652fbcf0bce9aa2b91ecd056baaf7a97acf5b",
+    "target_digest": "0832119c4972d44e22dc43a8c8a531bcfe09ba3cdb3b72aed67cf9d2f92b1704"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David M. Freeman"
+    ],
+    "locator": "§7, Conjecture 7.1, first sentence, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Freeman credits Stéphane Fischler [Fis06] in §7 for the ordinary palindromic density bound at m = 1. The fixed TrureTuring declaration refutes the universal bound at m = 2.",
+    "revision": "6e63849b58ddb24985f81c938b27f40934305236",
+    "sha256": "b15ac1cc17c4fdd68f94725601e652fbcf0bce9aa2b91ecd056baaf7a97acf5b"
+  },
+  "source_digest": "b15ac1cc17c4fdd68f94725601e652fbcf0bce9aa2b91ecd056baaf7a97acf5b",
+  "sources": {
+    "README.md": {
+      "sha256": "b15ac1cc17c4fdd68f94725601e652fbcf0bce9aa2b91ecd056baaf7a97acf5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.ContinuedFractions.Basic\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.NumberTheory.Real.GoldenRatio\n\n/-- The value of a finite regular continued fraction. -/\ndef FreemanPalindromicDensity.finiteCF : List ℕ → ℚ\n  | [] => 0\n  | a :: tail =>\n      (⟨(a : ℚ), Stream'.Seq.ofList (tail.map fun b => ⟨1, (b : ℚ)⟩)⟩ :\n        GenContFract ℚ).convs' tail.length\n\n/-- A nonempty positive digit list with the source's scaled reversal identity. -/\ndef FreemanPalindromicDensity.IsFiniteMPalindrome (m : ℕ) (U : List ℕ) : Prop :=\n  U ≠ [] ∧ (∀ a ∈ U, 0 < a) ∧\n    FreemanPalindromicDensity.finiteCF U = (m : ℚ) * FreemanPalindromicDensity.finiteCF U.reverse\n\ndef FreemanPalindromicDensity.PrefixLength (m : ℕ) (A : ℕ → ℕ) (n : ℕ) : Prop :=\n  0 < n ∧ FreemanPalindromicDensity.IsFiniteMPalindrome m (List.ofFn fun i : Fin n => A i)\n\ndef FreemanPalindromicDensity.IsMPalindromic (m : ℕ) (A : ℕ → ℕ) : Prop :=\n  Set.Infinite {n : ℕ | FreemanPalindromicDensity.PrefixLength m A n}\n\n/-- The upper limit of the ratios of consecutive lengths in the full enumeration. -/\nnoncomputable def FreemanPalindromicDensity.density (m : ℕ) (A : ℕ → ℕ) : ℝ :=\n  let L := Nat.nth (FreemanPalindromicDensity.PrefixLength m A)\n  Filter.limsup (fun k : ℕ => (L k : ℝ) / (L (k + 1) : ℝ)) Filter.atTop\n\ndef FreemanPalindromicDensity.EventuallyPeriodic (A : ℕ → ℕ) : Prop :=\n  ∃ s p : ℕ, 0 < p ∧ ∀ t : ℕ, A (s + t + p) = A (s + t)\n\n/-- Freeman's Conjecture 7.1, first sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∀ A : ℕ → ℕ, (∀ n : ℕ, 0 < A n) →\n    FreemanPalindromicDensity.IsMPalindromic m A →\n    ¬ FreemanPalindromicDensity.EventuallyPeriodic A →\n    FreemanPalindromicDensity.density m A ≤ 1 / Real.goldenRatio\n",
+    "state": "preparing",
+    "target_digest": "0832119c4972d44e22dc43a8c8a531bcfe09ba3cdb3b72aed67cf9d2f92b1704"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The condition at index zero is explicit, so the general regular continued fraction convention allowing a zero initial quotient does not enlarge this conjecture.",
+      "clause": "positive_domain",
+      "conclusion": "For any m and A in those domains, the palindromic and tail premises lead to the uniform upper bound.",
+      "definitions": "The paper uses N for positive integers and N₀ for nonnegative integers. Lean represents the digits and indices with natural numbers.",
+      "dependencies": "The binder is the ordinary Lean natural number type with its strict order. Its domain does not depend on any upstream proof.",
+      "hypotheses": "The premise 0 < m and the pointwise condition 0 < A n restrict the two universal quantifiers to the printed domains.",
+      "nonvacuity": "The fixed upstream witness supplies a positive-digit infinite sequence in the domain at m = 2.",
+      "quantifiers": "Freeman quantifies over each positive integer m and every infinite sequence A of positive integers indexed from zero.",
+      "scope_and_credit": "The quantifier scope is Freeman’s first sentence in Conjecture 7.1, with the notation for N and N₀ from §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The evaluator’s empty case is excluded by the predicate. For a one-digit positive list the identity specializes to m = 1.",
+      "clause": "finite_reversal",
+      "conclusion": "The qualifying identity puts the factor m on the reversed value, in agreement with the expression [U] = m[U reversed] in §2.",
+      "definitions": "The rational Mathlib evaluator uses the head as the integer part and numerator one for every successive partial quotient. List.reverse reverses the digits.",
+      "dependencies": "The finite value uses GenContFract.convs’ on a finite stream of pairs with numerator one. The reversal uses Lean’s standard list operation.",
+      "hypotheses": "The finite predicate requires a nonempty list and positivity for every digit, which gives well-defined regular continued fractions before and after reversal.",
+      "nonvacuity": "The ordinary one-digit positive lists qualify at m = 1. The paper also gives two-digit m-palindromes (mr,r) for every positive m and r in Example 3.8.",
+      "quantifiers": "The finite predicate applies to any nonempty positive digit list U for the same fixed positive integer m.",
+      "scope_and_credit": "This is Freeman’s finite definition in §2, pp. 2–3. The paper’s extended evaluation with zero digits in §4 serves other constructions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is excluded. For length one the list contains exactly A 0, as the paper’s index-to-length conversion requires.",
+      "clause": "prefix_length",
+      "conclusion": "A qualifying prefix ending at the paper’s index i therefore contributes a length n = i + 1 to the density computation.",
+      "definitions": "List.ofFn over Fin n produces the list of A i in ascending order from index zero through index n minus one.",
+      "dependencies": "Fin n and List.ofFn provide the canonical initial segment in digit order. The finite palindrome predicate supplies its equality test.",
+      "hypotheses": "The length predicate requires n > 0 and applies the nonempty positive-list m-palindromic predicate to that prefix.",
+      "nonvacuity": "The candidate length n = 1 is a genuine prefix, and the pinned witness supplies arbitrarily large qualifying lengths.",
+      "quantifiers": "For each natural n, the prefix predicate tests exactly the first n terms of A, starting at index zero.",
+      "scope_and_credit": "Freeman defines sequence length as the number of terms in §2 and uses the same length for each Pₖ(A) in §6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty or finite set of qualifying lengths fails the premise. The bijection between end indices and positive lengths preserves infinitude.",
+      "clause": "infinitely_many_prefixes",
+      "conclusion": "The length-index correspondence transfers infinitely many qualifying end indices in §2 to infinitely many qualifying Lean lengths.",
+      "definitions": "Set.Infinite of the qualifying lengths expresses that infinitely many distinct prefixes have the scaled reversal identity.",
+      "dependencies": "This clause uses the previously defined PrefixLength and Mathlib’s Set.Infinite on subsets of natural lengths.",
+      "hypotheses": "This infinite-set premise is required in wishpool_target_prop before the upper bound is asserted.",
+      "nonvacuity": "At the fixed witness, the upstream lemma qualifying_infinite provides exactly this infinite-set condition.",
+      "quantifiers": "For the fixed m and A from the outer binders, the set predicate ranges over all natural prefix lengths.",
+      "scope_and_credit": "The infinite-prefix definition is Freeman’s on p. 3. The particular witness of that hypothesis is supplied by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Start zero admits pure periodicity. Period zero is excluded, and no periodicity confined to a finite window satisfies the universal tail condition.",
+      "clause": "periodic_tail",
+      "conclusion": "The upper bound is asserted only for sequences with no such periodic tail. The displayed equality is the test for existence of a tail period.",
+      "definitions": "A start s selects the initial finite segment, and the next p digits form the nonempty word whose repetitions describe the tail.",
+      "dependencies": "The formula uses natural indices and equality of digits. In the pinned file the explicit tail formula of limitA_aperiodic is used at the imported EventuallyPeriodicWord type.",
+      "hypotheses": "The frozen proposition assumes the negation of EventuallyPeriodic A, as in the first sentence of the conjecture.",
+      "nonvacuity": "The pinned result supplies limitA_aperiodic with the negation of precisely this existential and universally quantified equality.",
+      "quantifiers": "Eventual periodicity is existential in a start s and a positive period p, with the equality universal over all offsets t ≥ 0.",
+      "scope_and_credit": "The eventual-periodicity definition is from Freeman’s §2. Its negation is a premise of Freeman’s §7 first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A different finite starting segment of the same complete list has the same limsup. The earlier length is always the numerator.",
+      "clause": "density",
+      "conclusion": "The computed real is the §6 density dₘ([A]); casting both indexed lengths before division gives the real ratio.",
+      "definitions": "Nat.nth enumerates the qualifying natural lengths in order. Filter.limsup at Filter.atTop takes the upper limit of the earlier length divided by the next.",
+      "dependencies": "The density uses Mathlib’s Nat.nth, the real division of natural casts, and the limsup along the natural atTop filter.",
+      "hypotheses": "The infinite-set premise ensures the enumeration has a genuine positive term at every index, so all the ratio denominators are positive.",
+      "nonvacuity": "For an infinite qualifying set each consecutive ratio is defined and lies in (0,1). The pinned witness has limsup equal to one.",
+      "quantifiers": "Every qualifying positive length is included in increasing order, with successive indices k and k + 1 and k tending to infinity.",
+      "scope_and_credit": "Freeman gives this upper-limsup definition immediately before Example 6.4, p. 8, and uses it in Conjecture 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is weak, so equality at the golden-ratio threshold satisfies the statement. A density of one violates it.",
+      "clause": "upper_bound",
+      "conclusion": "The first sentence asserts density at most 1 divided by the golden ratio. The cited solution establishes the negation of that proposition.",
+      "definitions": "Real.goldenRatio denotes the real constant (1 + √5)/2 and density is the upper limit of the ratios of consecutive qualifying prefix lengths.",
+      "dependencies": "The target uses the Mathlib golden ratio and real order. The later solution imports the frozen target and the fixed TrureTuring declaration.",
+      "hypotheses": "The target retains the printed positivity, m-palindromicity and absence of an eventual period before asserting the inequality.",
+      "nonvacuity": "The upstream result applies the universal assertion at m = 2 to its positive, aperiodic witness with infinitely many qualifying prefixes and density one.",
+      "quantifiers": "The bound is required for every positive m and every positive-digit A satisfying the infinite-prefix and aperiodicity conditions.",
+      "scope_and_credit": "Freeman poses the bound in the first sentence of Conjecture 7.1, p. 10. The Fibonacci equality in the second sentence is a separate assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "508b18d78bd3230b5d87f43a493feabd3fab9b7e2e7a74a54f613479d573cfaa",
+  "repository": "lean4human/L4H-20261209-171608-1BF6-FreemanPalindromicDensityBound",
+  "reviewer_operation": "site-review-X4qoQJbo0TSjXneGPKMl54N8PB5XpHSnyMiRbPGKN9w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Conjecture 7.1 over positive m and positive integer digits is represented in full. Section 2 supplies the scaled reversal identity, prefix length, infinitely many qualifying prefixes and the meaningful negation of an eventual period. Section 6 supplies the upper limit of successive qualifying length ratios, and Section 7 supplies the weak bound by the reciprocal of the golden ratio. The independently stated Fibonacci equality begins in the second sentence and is recorded at its own paper coordinate.",
+  "source_digest": "b15ac1cc17c4fdd68f94725601e652fbcf0bce9aa2b91ecd056baaf7a97acf5b",
+  "target_id": "proposition"
+}
